@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GCT Departures MVP v3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="title">GCT Departures (v3)</div>
+      <div class="clock"><span id="timeLabel">00:00</span></div>
+      <div class="hint">Drag on map to scroll • Tap a train to control doors • Multi-door + obstruction reopen</div>
+    </header>
+
+    <main>
+      <aside class="panel left">
+        <h2>Upcoming trains</h2>
+        <div id="trainList" class="list"></div>
+        <div class="small">
+          <div><b>Rules:</b></div>
+          <div>• CLOSE triggers the real door-beep audio for that train type.</div>
+          <div>• While doors are <b>closing</b>, riders can slip in — if they block a door, it <b>reopens</b>.</div>
+          <div>• Once doors are fully <b>closed</b>, nobody can board unless you OPEN again.</div>
+        </div>
+      </aside>
+
+      <section class="center">
+        <canvas id="world" width="1200" height="640"></canvas>
+        <div id="toast" class="toast hidden"></div>
+      </section>
+
+      <aside class="panel right">
+        <h2>Door panel</h2>
+        <div id="selectedNone" class="small">Tap a train to open its door panel.</div>
+
+        <div id="doorPanel" class="doorPanel hidden">
+          <div class="row"><span class="label">Train</span><span id="selName" class="value"></span></div>
+          <div class="row"><span class="label">Line</span><span id="selLine" class="value"></span></div>
+          <div class="row"><span class="label">Track</span><span id="selTrack" class="value"></span></div>
+          <div class="row"><span class="label">Departs</span><span id="selDep" class="value"></span></div>
+          <div class="row"><span class="label">Countdown</span><span id="selEta" class="value"></span></div>
+          <div class="row"><span class="label">Doors</span><span id="selDoor" class="value"></span></div>
+          <div class="row"><span class="label">Buzzer</span><span id="selBuzz" class="value"></span></div>
+
+          <div class="buttons">
+            <button id="btnOpen">OPEN</button>
+            <button id="btnClose">CLOSE</button>
+            <button id="btnBuzz">BUZZ</button>
+          </div>
+
+          <div class="small">
+            <b>Multi doors:</b> each train has multiple door positions. Passengers choose a door and flow on the platform.
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="small">
+      v3 adds multi-door logic + obstruction reopen + your real door-beep audio clips (extracted from your files).
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
